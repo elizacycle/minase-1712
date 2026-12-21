@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Старшая школа Минасэ — 2009</title><script>
+(()=>{try{const saved=localStorage.getItem('minaseLang');if(saved==='en' && !location.search)location.replace('index-en.html'+location.hash)}catch{}})()
+</script><link rel="stylesheet" href="style.css">
+<main><header><div class="seal">海</div><div style="flex:1"><small>MINASE HIGH SCHOOL　/　海</small><h1>Старшая школа Минасэ</h1></div><small>17.08.2009<br>17:12:43</small></header>
+<nav><a href="#home">Главная</a><a href="#class">Ученики</a><a href="#archive">Архив</a><a href="radio.html">Радиокружок</a><span class="langs" role="group" aria-label="Выбор языка"><b aria-current="true">RU</b><a lang="en" id="swap" href="index-en.html">EN</a></span></nav><script>
+document.getElementById('swap').onclick=function(e){e.preventDefault();try{localStorage.setItem('minaseLang',this.lang)}catch{}location.href=this.href+'?lang='+this.lang+location.hash}
+</script>
+<div id="home"><img src="1.jpg" alt="Ворота школы" class="hero"><section><article><div><h2>Школьные объявления</h2>
+<details><summary><time>17.08</time>Отмена занятий</summary><p>Автобус подадут к западному входу. Желающие проводить одноклассника на вокзал отмечаются у старосты.</p></details>
+<details><summary><time>18.08</time>Розыск учеников</summary><p>На заднем ряду оставили свободное место. Пожалуйста, проверьте последнее дело в разделе «Ученики».</p></details>
+<details><summary class="warn"><time>19.08</time>Страница удалена</summary><p>Восстановлен фрагмент. «Если фото исчезнет, вспомни, кто сидел между ними. Она всегда начинает первой».</p></details></div>
+<aside><small>ОБРАЩЕНИЕ СТАРОСТЫ</small><h2>До конца лета</h2>Если ты доехал, позвони домой. Мы всё ещё у тоннеля.<p><i>Элиза, класс 2-Б</i></p><a href="#class">Открыть журнал →</a></aside></article></section></div>
+<section id="class" hidden><h2>Личные дела · 2-Б</h2><p>В списке 29 записей. Дежурный просит проверить последнюю.</p><div class="grid" id="list"></div></section>
+<section id="archive" hidden><h2>Протокол летнего выпуска</h2><img class="hero" src="22.jpg" alt="Радиорубка"><p>Ключ кабинета составляют три пары цифр. Выпишите их по порядку из дела №29. Ноль в начале пары тоже считается.</p><a href="radio.html">Перейти к записям →</a></section>
+<footer>Архив школьного совета · Последнее обновление 17:12:43</footer></main>
+<dialog id="record"><div id="body"></div><form method="dialog"><button>Закрыть</button></form></dialog>
+<!-- Вивиан: когда дойдёшь до моей дорожки, слушай глазами. Ноль тоже цифра. -->
+<script>
+const $=s=>document.getElementById(s),names='Элиза Вивиан Лили Сота Мио Юто Аки Рин Ито Хару Юна Рэй Нана Син Хина Юи Каору Нао Хиро Рику Мэй Така Сора Ая Кэй Иори Мин Рэн —'.split(' ');
+names.forEach((name,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' '+name;b.onclick=()=>{$('body').innerHTML='<small>ЛИЧНОЕ ДЕЛО / '+(i+1)+'</small><h2>'+name+'</h2>'+(i<3?'<img alt="" src="'+['e0','v0','l0'][i]+'.webp">':'')+(i===28?'<p class="warn">НЕ СУЩЕСТВУЕТ · Посещение сегодня</p><p>Ты снова забыл порядок. Сначала Элиза, потом Вивиан, последней Лили. По две цифры у каждой.</p><a href="radio.html">Вернуться в эфир →</a><p></p>':'<p>Место '+(i+1)+' · '+(['Староста. Кассета крутится не туда.','Звукорежиссёр. Смотри на частоты.','Художница. Короткий стук — точка.','Вернуть деньги за форму.'][i]||'Проверка у тоннеля пройдена.')+'</p><p>Последняя отметка 17:12:'+(14+i)+'</p>');$('record').showModal()};$('list').append(b)})
+function page(){let id=['class','archive'].includes(location.hash.slice(1))?location.hash.slice(1):'home';for(const k of ['home','class','archive'])$(k).hidden=k!==id;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+id));window.scrollTo(0,0)}onhashchange=page;page()
+</script></html>
