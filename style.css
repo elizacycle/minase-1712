@@ -2,3 +2,11 @@
 .red img.office{width:100%;height:auto;max-height:none;aspect-ratio:3/1;object-fit:contain;margin-bottom:18px}
 
 .langs{margin-left:auto;display:inline-flex;align-items:center;gap:3px;padding:5px 0}.langs a,.langs b{font:600 14px monospace;letter-spacing:.04em;padding:8px 11px;color:#fff}.langs b{color:#243b35;background:#faf5e3}.langs a{border:1px solid #ffffff70}.langs [lang=ru]{order:-1}.langs a:focus-visible{outline:2px solid #fff}html[lang=en] .langs a{order:-1}audio{max-width:100%}section{overflow-wrap:anywhere}
+
+/* Keep the original office photograph undistorted and the recovered text legible. */
+.red img.office{height:auto;max-height:420px;aspect-ratio:auto;object-fit:contain;object-position:center;background:#100d11}
+.red p,.red summary,.red output{color:#f3a79c}
+.red input,.red button{background:#211b22;color:#ffd2c9}
+.red input:focus-visible,.red button:focus-visible{outline:2px solid #ffc9b8;outline-offset:3px}
+#post img{width:auto;max-width:100%;margin:12px auto;max-height:320px}
+@media(max-width:670px){.red img.office{max-height:240px}.row input{width:100%}.row button{min-height:44px}}
